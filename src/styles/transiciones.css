@@ -1,0 +1,279 @@
+/* Transición de rutas con la View Transitions API: el router mantiene la vista anterior hasta que termina la salida. */
+::view-transition-old(root) {
+  animation: vista-salida var(--dur-fast) var(--ease-in-exit) both;
+}
+
+::view-transition-new(root) {
+  animation: vista-entrada var(--dur-slow) var(--ease-out-expo) both;
+}
+
+@keyframes vista-salida {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.99);
+    filter: blur(3px);
+  }
+}
+
+@keyframes vista-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+}
+
+@keyframes brillo-esqueleto {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes entrar-arriba {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes rebote {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+@keyframes drenar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes destello-foil {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes trazo {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes paso-derecha {
+  from { opacity: 0; transform: translateX(32px); }
+}
+
+@keyframes paso-izquierda {
+  from { opacity: 0; transform: translateX(-32px); }
+}
+
+.aparecer {
+  animation: entrar-arriba var(--dur-base) var(--ease-out-expo) both;
+}
+
+/* Ciclo de vida data-state para modales y paneles: closed -> opening -> open -> closing -> closed */
+.capa-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1060;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.capa-modal .fondo {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  backdrop-filter: blur(0);
+  opacity: 0;
+  transition:
+    opacity var(--dur-base) var(--ease-out-expo),
+    backdrop-filter var(--dur-base) var(--ease-out-expo);
+}
+
+.capa-modal .dialogo {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity var(--dur-base) var(--ease-out-expo),
+    transform var(--dur-base) var(--ease-out-expo);
+}
+
+.capa-modal[data-state='open'] .fondo {
+  opacity: 1;
+  backdrop-filter: blur(6px);
+}
+
+.capa-modal[data-state='open'] .dialogo {
+  opacity: 1;
+  transform: none;
+}
+
+.capa-modal[data-state='closing'] .fondo,
+.capa-modal[data-state='closing'] .dialogo {
+  transition-timing-function: var(--ease-in-exit);
+  transition-duration: var(--dur-fast);
+}
+
+.capa-modal[data-state='open'] .escalonado > * {
+  animation: entrar-arriba var(--dur-base) var(--ease-out-expo) both;
+}
+
+.escalonado > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
+.escalonado > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+.escalonado > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+.escalonado > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
+.escalonado > :nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
+
+/* Panel lateral del carrito y efecto de profundidad sobre la aplicación */
+.app-shell {
+  transform-origin: center left;
+  transition:
+    transform var(--dur-slow) var(--ease-out-expo),
+    filter var(--dur-slow) var(--ease-out-expo);
+}
+
+body[data-cajon='open'] .app-shell {
+  transform: scale(0.985) translateX(-6px);
+  filter: brightness(0.76);
+}
+
+.capa-cajon {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+}
+
+.capa-cajon .fondo {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out-expo);
+}
+
+.capa-cajon .cajon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--drawer-w);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-1);
+  border-left: 1px solid var(--border-strong);
+  border-radius: var(--radius-modal) 0 0 var(--radius-modal);
+  transform: translateX(100%);
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.capa-cajon[data-state='open'] .fondo {
+  opacity: 1;
+}
+
+.capa-cajon[data-state='open'] .cajon {
+  transform: none;
+}
+
+.capa-cajon[data-state='closing'] .cajon {
+  transition-timing-function: var(--ease-in-exit);
+  transition-duration: var(--dur-base);
+}
+
+/* Colapso suave de filas eliminadas */
+.colapsable {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-out-expo),
+    opacity var(--dur-base) var(--ease-out-expo),
+    transform var(--dur-base) var(--ease-out-expo);
+}
+
+.colapsable > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.colapsable.saliendo {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+/* Popover con origen en la esquina del disparador */
+.popover-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  min-width: 220px;
+  padding: 0.35rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-float);
+  transform-origin: top right;
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-out-expo),
+    visibility 0s linear var(--dur-fast);
+}
+
+.popover-menu[data-state='open'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.popover-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-btn);
+  padding: 0.5rem 0.75rem;
+  color: var(--ink-2);
+}
+
+.popover-menu button:hover,
+.popover-menu button[aria-checked='true'] {
+  background: var(--surface-3);
+  color: var(--ink-1);
+}
+
+/* Acordeón con grid-template-rows */
+.acordeon {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-out-expo);
+}
+
+.acordeon > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.acordeon.abierto {
+  grid-template-rows: 1fr;
+}
+
+.paso-adelante {
+  animation: paso-derecha var(--dur-base) var(--ease-out-expo) both;
+}
+
+.paso-atras {
+  animation: paso-izquierda var(--dur-base) var(--ease-out-expo) both;
+}

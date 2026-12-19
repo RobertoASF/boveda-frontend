@@ -1,0 +1,260 @@
+.contenedor {
+  width: min(1240px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.panel {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+}
+
+.panel-2 {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1rem;
+}
+
+.encabezado-pagina {
+  padding-block: 2.5rem 1.5rem;
+}
+
+.encabezado-pagina p {
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.etiqueta::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.etiqueta.sin-punto::before {
+  display: none;
+}
+
+.rareza-MITICA { color: var(--rareza-mitica); border-color: color-mix(in srgb, var(--rareza-mitica) 45%, transparent); }
+.rareza-ULTRA_RARA { color: var(--rareza-ultra); border-color: color-mix(in srgb, var(--rareza-ultra) 45%, transparent); }
+.rareza-RARA { color: var(--rareza-rara); border-color: color-mix(in srgb, var(--rareza-rara) 45%, transparent); }
+.rareza-PROMOCIONAL { color: var(--rareza-promocional); border-color: color-mix(in srgb, var(--rareza-promocional) 45%, transparent); }
+.rareza-COMUN { color: var(--rareza-comun); }
+
+.estado-PENDIENTE,
+.estado-PENDIENTE-reporte { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
+.estado-PAGADO,
+.estado-RESUELTO { color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
+.estado-ENVIADO { color: var(--rareza-rara); border-color: color-mix(in srgb, var(--rareza-rara) 45%, transparent); }
+.estado-ENTREGADO { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.estado-CANCELADO,
+.estado-OCULTO,
+.estado-BANEO { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.estado-DESCARTADO,
+.estado-ADVERTENCIA { color: var(--ink-2); }
+.estado-SUSPENSION { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
+
+.aviso {
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-btn);
+  background: var(--surface-1);
+  padding: 0.75rem 1rem;
+  color: var(--ink-2);
+}
+
+.aviso-peligro {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--ink-1);
+}
+
+.vacio {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--ink-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+}
+
+.esqueleto {
+  background: linear-gradient(90deg, var(--surface-1), var(--surface-2), var(--surface-1));
+  background-size: 200% 100%;
+  animation: brillo-esqueleto var(--dur-shimmer) linear infinite;
+  border-radius: var(--radius-card);
+}
+
+/* Pestañas con indicador deslizante */
+.pestanas {
+  position: relative;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pestanas button {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: 0;
+  padding: 0.6rem 0.9rem;
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out-expo);
+}
+
+.pestanas button[aria-selected='true'] {
+  color: var(--ink-1);
+}
+
+.indicador {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transition:
+    transform var(--dur-base) var(--ease-out-expo),
+    width var(--dur-base) var(--ease-out-expo);
+}
+
+/* Grilla de cartas */
+.grilla-cartas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.grilla-cartas.lista {
+  grid-template-columns: 1fr;
+}
+
+.dl-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dl-fila dt {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.dl-fila dd {
+  margin: 0;
+  text-align: right;
+}
+
+.linea-tiempo {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 1px solid var(--border-strong);
+}
+
+.linea-tiempo li {
+  position: relative;
+  padding: 0 0 1rem 1.25rem;
+}
+
+.linea-tiempo li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0.4rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--canvas);
+}
+
+.cuadricula-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.metrica .valor {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.metrica .nombre {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.tabla-responsive {
+  overflow-x: auto;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Inclinación 3D y brillo holográfico (directiva appInclinacion) */
+.inclinable {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+  will-change: transform;
+}
+
+.inclinable[data-inclinado] {
+  transition-duration: var(--dur-instant);
+}
+
+.inclinable::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--glare), transparent 45%),
+    linear-gradient(115deg, transparent 20%, var(--foil-1) 40%, var(--foil-2) 55%, var(--foil-3) 70%, transparent 85%);
+  transition: opacity var(--dur-base) var(--ease-out-expo);
+}
+
+.inclinable[data-inclinado]::after {
+  opacity: 0.55;
+}
+
+.badge-carrito.rebota {
+  animation: rebote var(--dur-slow) var(--ease-spring);
+}
+
+.contenedor.angosto { max-width: 460px; }
+.contenedor.medio { max-width: 820px; }

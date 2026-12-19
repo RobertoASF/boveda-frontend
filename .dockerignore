@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.angular
+.git
+.gitignore
+.vscode
+.idea
+*.md
+.scannerwork

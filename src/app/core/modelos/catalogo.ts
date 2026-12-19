@@ -44,6 +44,7 @@ export interface Producto {
   precio: number;
   stock: number;
   ilustracion: string;
+  imagenUrl?: string | null;
   destacado: boolean;
   activo: boolean;
 }
@@ -58,6 +59,7 @@ export interface ProductoGuardar {
   precio: number;
   stock: number;
   ilustracion: string;
+  imagenUrl: string | null;
   destacado: boolean;
 }
 

@@ -31,7 +31,7 @@ import { CicloCapa } from '../estado-capa';
               <div class="colapsable" [class.saliendo]="saliendo().has(linea.producto.id)">
                 <div>
                   <div class="linea">
-                    <app-arte-carta class="mini" [ilustracion]="linea.producto.ilustracion" [nombre]="linea.producto.nombre" [rareza]="linea.producto.rareza" />
+                    <app-arte-carta class="mini" [ilustracion]="linea.producto.ilustracion" [imagen]="linea.producto.imagenUrl" [nombre]="linea.producto.nombre" [rareza]="linea.producto.rareza" />
                     <div class="flex-grow-1 min-w-0">
                       <p class="m-0 fw-semibold text-truncate">{{ linea.producto.nombre }}</p>
                       <p class="m-0 small mono texto-2">{{ linea.producto.precio | pesos }} c/u</p>

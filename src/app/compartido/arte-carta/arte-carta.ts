@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 
 import { Rareza, TipoProducto } from '../../core/modelos/catalogo';
 
@@ -24,6 +24,11 @@ const EMBLEMAS: Record<string, string> = {
 @Component({
   selector: 'app-arte-carta',
   template: `
+    @if (mostrarFoto()) {
+      <div class="foto">
+        <img [src]="imagen()" [alt]="nombre()" loading="lazy" decoding="async" (error)="urlFallida.set(imagen())" />
+      </div>
+    } @else {
     <svg
       class="arte"
       [class]="'arte rareza-arte-' + rareza()"
@@ -54,10 +59,13 @@ const EMBLEMAS: Record<string, string> = {
       <text x="315" y="724" class="nombre" text-anchor="middle">{{ nombreCorto() }}</text>
       <text x="315" y="776" class="tipo" text-anchor="middle">{{ tipo() }}</text>
     </svg>
+    }
   `,
   styles: `
     :host { display: block; aspect-ratio: var(--card-ratio); }
     .arte { display: block; width: 100%; height: 100%; }
+    .foto { width: 100%; height: 100%; display: grid; place-items: center; background: var(--surface-2); border-radius: var(--radius-card); overflow: hidden; }
+    .foto img { width: 100%; height: 100%; object-fit: contain; }
     .marco { fill: var(--surface-3); stroke: var(--rareza-color); stroke-width: 6; }
     .tono-a { stop-color: var(--surface-2); }
     .tono-b { stop-color: var(--canvas); }
@@ -82,6 +90,10 @@ export class ArteCarta {
   readonly nombre = input('');
   readonly rareza = input<Rareza>('COMUN');
   readonly tipo = input<TipoProducto | string>('');
+  /** Foto real del producto; si falta o no carga, se dibuja la ilustración SVG. */
+  readonly imagen = input<string | null | undefined>(null);
+  readonly urlFallida = signal<string | null | undefined>(null);
+  readonly mostrarFoto = computed(() => !!this.imagen() && this.imagen() !== this.urlFallida());
 
   readonly idFondo = `fondo-${++ArteCarta.contador}`;
   readonly idHalo = `halo-${ArteCarta.contador}`;

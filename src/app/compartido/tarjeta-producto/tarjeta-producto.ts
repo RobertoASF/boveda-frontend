@@ -18,6 +18,7 @@ import { Inclinacion } from '../inclinacion/inclinacion';
         <div #arte class="arte-envoltura" appInclinacion>
           <app-arte-carta
             [ilustracion]="producto().ilustracion"
+            [imagen]="producto().imagenUrl"
             [nombre]="producto().nombre"
             [rareza]="producto().rareza"
             [tipo]="producto().tipo | etiqueta"
@@ -26,7 +27,9 @@ import { Inclinacion } from '../inclinacion/inclinacion';
       </button>
       <div class="cuerpo">
         <div class="d-flex flex-wrap gap-2 mb-2">
-          <span class="etiqueta" [class]="'etiqueta rareza-' + producto().rareza">{{ producto().rareza | etiqueta }}</span>
+          @if (producto().tipo === 'CARTA') {
+            <span class="etiqueta" [class]="'etiqueta rareza-' + producto().rareza">{{ producto().rareza | etiqueta }}</span>
+          }
           <span class="etiqueta sin-punto">{{ producto().edicion.nombre }}</span>
         </div>
         <h3 class="titulo"><a [routerLink]="['/tienda', producto().id]">{{ producto().nombre }}</a></h3>

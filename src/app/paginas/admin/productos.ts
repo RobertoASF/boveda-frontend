@@ -26,7 +26,7 @@ import { PATRON_ILUSTRACION, PATRON_SKU } from '../../core/utilidades/validadore
           @for (p of filtrados(); track p.id) {
             <tr [class.texto-3]="!p.activo">
               <td class="mono small">{{ p.sku }}</td>
-              <td>{{ p.nombre }}<span class="d-block small texto-3">{{ p.tipo | etiqueta }} · {{ p.rareza | etiqueta }}{{ p.destacado ? ' · destacado' : '' }}</span></td>
+              <td>{{ p.nombre }}<span class="d-block small texto-3">{{ p.tipo | etiqueta }}{{ p.tipo === 'CARTA' ? ' · ' + (p.rareza | etiqueta) : '' }}{{ p.destacado ? ' · destacado' : '' }}</span></td>
               <td class="small">{{ p.edicion.nombre }}</td>
               <td class="text-end mono">{{ p.precio | pesos }}</td>
               <td>
@@ -102,6 +102,11 @@ import { PATRON_ILUSTRACION, PATRON_SKU } from '../../core/utilidades/validadore
             <app-error-campo [control]="formulario.controls.ilustracion" [enviado]="enviado()" [mensajes]="{ pattern: 'Minúsculas, números y guiones.' }" />
           </div>
           <div class="col-12">
+            <label class="form-label" for="imagenUrl">URL de la foto (opcional)</label>
+            <input id="imagenUrl" type="url" class="form-control mono" formControlName="imagenUrl" placeholder="https://" />
+            <app-error-campo [control]="formulario.controls.imagenUrl" [enviado]="enviado()" [mensajes]="{ pattern: 'Debe ser una URL https.' }" />
+          </div>
+          <div class="col-12">
             <div class="form-check">
               <input id="destacado" type="checkbox" class="form-check-input" formControlName="destacado" />
               <label class="form-check-label" for="destacado">Mostrar en destacados</label>
@@ -154,6 +159,7 @@ export class ProductosAdmin {
     precio: [1000, [Validators.required, Validators.min(1), Validators.max(5000000)]],
     stock: [0, [Validators.required, Validators.min(0), Validators.max(10000)]],
     ilustracion: ['reto', [Validators.required, Validators.pattern(PATRON_ILUSTRACION)]],
+    imagenUrl: ['', [Validators.maxLength(500), Validators.pattern(/^https:\/\/\S+$/)]],
     destacado: [false],
   });
 
@@ -178,6 +184,7 @@ export class ProductosAdmin {
       precio: p.precio,
       stock: p.stock,
       ilustracion: p.ilustracion,
+      imagenUrl: p.imagenUrl ?? '',
       destacado: p.destacado,
     });
     this.abierto.set(true);

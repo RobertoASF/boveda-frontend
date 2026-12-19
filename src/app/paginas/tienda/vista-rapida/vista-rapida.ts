@@ -18,11 +18,13 @@ import { curva, duracion } from '../../../core/utilidades/movimiento';
       @if (producto(); as p) {
         <div class="row g-4 align-items-start">
           <div class="col-sm-5">
-            <div #arte><app-arte-carta [ilustracion]="p.ilustracion" [nombre]="p.nombre" [rareza]="p.rareza" [tipo]="p.tipo | etiqueta" /></div>
+            <div #arte><app-arte-carta [ilustracion]="p.ilustracion" [imagen]="p.imagenUrl" [nombre]="p.nombre" [rareza]="p.rareza" [tipo]="p.tipo | etiqueta" /></div>
           </div>
           <div class="col-sm-7">
             <div class="d-flex gap-2 mb-3">
-              <span [class]="'etiqueta rareza-' + p.rareza">{{ p.rareza | etiqueta }}</span>
+              @if (p.tipo === 'CARTA') {
+                <span [class]="'etiqueta rareza-' + p.rareza">{{ p.rareza | etiqueta }}</span>
+              }
               <span class="etiqueta sin-punto">{{ p.tipo | etiqueta }}</span>
             </div>
             <p class="texto-2">{{ p.descripcion }}</p>

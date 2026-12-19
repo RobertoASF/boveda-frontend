@@ -141,6 +141,30 @@ describe('componentes compartidos', () => {
     expect(f.componentInstance.emblema()).not.toBe(emblema);
   });
 
+  it('ArteCarta muestra la foto y vuelve a la ilustración si no carga', async () => {
+    const f = TestBed.createComponent(ArteCarta);
+    f.componentRef.setInput('nombre', 'Display Drácula');
+    f.componentRef.setInput('imagen', 'https://cdn.ejemplo.cl/display.png');
+    await estabilizar(f);
+    const img = f.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(img.getAttribute('alt')).toBe('Display Drácula');
+    expect(f.nativeElement.querySelector('svg')).toBeNull();
+    img.dispatchEvent(new Event('error'));
+    await estabilizar(f);
+    expect(f.nativeElement.querySelector('img')).toBeNull();
+    expect(f.nativeElement.querySelector('svg')).not.toBeNull();
+  });
+
+  it('TarjetaProducto muestra la rareza solo en cartas', async () => {
+    const f = TestBed.createComponent(TarjetaProducto);
+    f.componentRef.setInput('producto', producto({ tipo: 'CARTA', rareza: 'MITICA' }));
+    await estabilizar(f);
+    expect(f.nativeElement.querySelector('.cuerpo [class*="rareza-"]')).not.toBeNull();
+    f.componentRef.setInput('producto', producto({ tipo: 'DISPLAY', rareza: 'ULTRA_RARA' }));
+    await estabilizar(f);
+    expect(f.nativeElement.querySelector('.cuerpo [class*="rareza-"]')).toBeNull();
+  });
+
   it('Inclinacion rota según el puntero y vuelve al soltar', async () => {
     const f = TestBed.createComponent(AnfitrionInclinacion);
     await estabilizar(f);

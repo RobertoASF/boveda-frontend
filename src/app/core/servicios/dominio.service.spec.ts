@@ -42,7 +42,7 @@ describe('servicios de dominio', () => {
     esperar('GET', '/productos/4');
     s.todos().subscribe();
     esperar('GET', '/productos/admin');
-    const datos = { sku: 'X-1', nombre: 'N', descripcion: 'D', edicion: 'IMPERIO', tipo: 'CARTA' as const, rareza: 'COMUN' as const, precio: 1, stock: 1, ilustracion: 'reto', destacado: false };
+    const datos = { sku: 'X-1', nombre: 'N', descripcion: 'D', edicion: 'IMPERIO', tipo: 'CARTA' as const, rareza: 'COMUN' as const, precio: 1, stock: 1, ilustracion: 'reto', imagenUrl: null, destacado: false };
     s.crear(datos).subscribe();
     esperar('POST', '/productos', datos);
     s.actualizar(4, datos).subscribe();

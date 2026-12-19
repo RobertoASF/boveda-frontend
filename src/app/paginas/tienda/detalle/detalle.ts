@@ -23,14 +23,16 @@ import { EtiquetaPipe, FechaPipe, PesosPipe } from '../../../core/utilidades/for
         <div class="row g-4 g-lg-5">
           <div class="col-md-5 col-lg-4">
             <div class="arte-detalle" appInclinacion>
-              <app-arte-carta [ilustracion]="p.ilustracion" [nombre]="p.nombre" [rareza]="p.rareza" [tipo]="p.tipo | etiqueta" />
+              <app-arte-carta [ilustracion]="p.ilustracion" [imagen]="p.imagenUrl" [nombre]="p.nombre" [rareza]="p.rareza" [tipo]="p.tipo | etiqueta" />
             </div>
           </div>
           <div class="col-md-7 col-lg-8">
             <p class="eyebrow">{{ p.edicion.nombre }}</p>
             <h1>{{ p.nombre }}</h1>
             <div class="d-flex flex-wrap gap-2 my-3">
-              <span [class]="'etiqueta rareza-' + p.rareza">{{ p.rareza | etiqueta }}</span>
+              @if (p.tipo === 'CARTA') {
+                <span [class]="'etiqueta rareza-' + p.rareza">{{ p.rareza | etiqueta }}</span>
+              }
               <span class="etiqueta sin-punto">{{ p.tipo | etiqueta }}</span>
               <span class="etiqueta sin-punto mono">SKU {{ p.sku }}</span>
             </div>

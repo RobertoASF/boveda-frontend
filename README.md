@@ -146,12 +146,12 @@ npm run test:ci   # una ejecución con cobertura
 
 Karma usa `ChromeHeadless` (configurado en `karma.conf.js`). En un contenedor sin sandbox se puede usar `npx ng test --no-watch --coverage --browsers=ChromeHeadlessCI`.
 
-Resultado de la última ejecución: 118 pruebas aprobadas. Cobertura:
+Resultado de la última ejecución: 120 pruebas aprobadas. Cobertura:
 
-- Sentencias: 97,32%
-- Ramas: 94,14%
-- Funciones: 89,95%
-- Líneas: 98,77%
+- Sentencias: 97,34%
+- Ramas: 94,04%
+- Funciones: 89,98%
+- Líneas: 98,78%
 
 Las pruebas cubren servicios (contratos de cada endpoint), interceptores, guards, validador de clave, carga de `config.json`, componentes compartidos y cada página, incluida la interacción con el DOM. Todos los datos de prueba son sintéticos (`src/testing/datos.ts`), no corresponden a registros reales de la base de datos.
 
@@ -163,5 +163,5 @@ El reporte lcov queda en `coverage/boveda-frontend/lcov.info`.
 
 ```bash
 npm run test:ci
-sonar-scanner
+npx @sonar/scan -Dsonar.host.url=http://localhost:9000 -Dsonar.token=TU_TOKEN
 ```

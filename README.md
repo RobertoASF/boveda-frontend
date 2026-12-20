@@ -57,7 +57,7 @@ La URL del gateway se define al arrancar el contenedor, no al compilar:
 - `main.ts` descarga `config.json` (sin caché) antes del bootstrap y entrega la URL a la aplicación con el token `CONFIGURACION`. Si el archivo falta o trae un valor inválido, la aplicación usa `http://localhost:8080`.
 - nginx responde `index.html` para cualquier ruta del router (fallback de SPA) y marca `config.json` como `no-store`.
 
-Así la misma imagen sirve para local y para Docker Lab: solo cambia `API_URL`. Si el frontend se publica en otro origen, ese origen tiene que estar en `CORS_ORIGENES` del gateway.
+Así la misma imagen sirve para local y para la nube: solo cambia `API_URL`. Si el frontend se publica en otro origen, ese origen tiene que estar en `CORS_ORIGENES` del gateway.
 
 ## Estructura
 

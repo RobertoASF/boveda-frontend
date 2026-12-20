@@ -52,8 +52,8 @@ import { AvisoRestriccion } from '../restriccion/restriccion';
             <app-error-campo [control]="formulario.controls.titulo" [enviado]="enviado()" />
           </div>
           <div class="col-12">
-            <label class="form-label" for="contenido">Contenido</label>
-            <textarea id="contenido" class="form-control" rows="8" formControlName="contenido" maxlength="4000"></textarea>
+            <label class="form-label" for="contenido-tema">Contenido</label>
+            <textarea id="contenido-tema" class="form-control" rows="8" formControlName="contenido" maxlength="4000"></textarea>
             <app-error-campo [control]="formulario.controls.contenido" [enviado]="enviado()" />
             <p class="small texto-3 text-end mono m-0">{{ largo() }}/4000</p>
           </div>
